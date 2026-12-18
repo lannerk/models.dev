@@ -1,8 +1,12 @@
-# Frey's weekly sync of this fork (T-0116, AD132 ⑤; skeleton in Frey's repository, ops/release/models.dev/).
-# Merges upstream's `dev` (anomalyco/models.dev) into a branch, checks what it would change in Frey's facts
-# table (frey/sync.sh: prices moved by more than 30 %, models removed, new ones; the schema) and opens a
-# pull request into `dev` with that report. A person reviews and merges; corrections go into
-# frey/overrides/, never into upstream's files. Only this workflow is enabled in the fork.
+# Frey's weekly sync of this fork (T-0116, AD132 ⑤; T-0251 ⑤; skeleton in Frey's repository, ops/release/models.dev/).
+# Takes upstream's `dev` (anomalyco/models.dev) as one commit onto ours and checks it: models.dev's own
+# validation, Frey's facts table against its schema and the catalog's check, and what the sync changes
+# (frey/facts_report.py: a first-party price jumping 3x, a provider gone wholesale). When nothing needs a
+# person the commit goes straight onto `dev` and the open sync pull requests are closed; otherwise it opens a
+# pull request with the reasons on top (frey/weekly.sh). Corrections go into frey/overrides/, never into
+# upstream's files. lannerk/agent-catalog rebuilds catalog/models-facts.json from `dev` on its own schedule
+# (Monday 03:41 UTC, nine hours after this one): this workflow's token cannot start a workflow in another
+# repository, and no personal token is used.
 name: frey-sync
 
 on:
@@ -21,38 +25,29 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
         with:
           ref: dev
           fetch-depth: 0
+      - name: The catalog's check
+        uses: actions/checkout@v7
+        with:
+          repository: lannerk/agent-catalog
+          path: .catalog
+          persist-credentials: false
+      - name: Bun, for models.dev's own validation
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0, as upstream's validate.yml
+        with:
+          bun-version: latest
       - name: The schema checker
         run: python3 -m pip install --user --disable-pip-version-check jsonschema==4.26.0
       - name: Tests
         run: python3 frey/test_facts_report.py
-      - name: Merge upstream and report
-        id: sync
-        run: |
-          git remote add upstream https://github.com/anomalyco/models.dev.git
-          branch="frey-sync/$(date -u +%Y-%m-%d)"
-          git switch -c "$branch"
-          bash frey/sync.sh "$RUNNER_TEMP/sync"
-          echo "branch=$branch" >> "$GITHUB_OUTPUT"
-          echo "changed=$(cat "$RUNNER_TEMP/sync/changed")" >> "$GITHUB_OUTPUT"
-      - name: Pull request
-        if: steps.sync.outputs.changed == 'yes'
+      - name: Sync, check, then merge or propose
         env:
           GH_TOKEN: ${{ github.token }}
-          BRANCH: ${{ steps.sync.outputs.branch }}
         run: |
-          # The branch is the bot's own: a second run on the same day replaces it (and the open PR follows).
-          git push -q --force origin "HEAD:refs/heads/$BRANCH"
-          if gh pr view "$BRANCH" --repo "$GITHUB_REPOSITORY" --json state --jq .state 2>/dev/null | grep -q OPEN; then
-            gh pr edit "$BRANCH" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/sync/report.md"
-            exit 0
-          fi
-          # --repo: in a fork gh would otherwise pick the parent (upstream) as the base repository.
-          gh pr create --repo "$GITHUB_REPOSITORY" --base dev --head "$BRANCH" \
-            --title "Sync upstream models.dev ($(date -u +%Y-%m-%d))" \
-            --body-file "$RUNNER_TEMP/sync/report.md"
+          git remote add upstream https://github.com/anomalyco/models.dev.git
+          bash frey/weekly.sh "$RUNNER_TEMP/sync" .catalog

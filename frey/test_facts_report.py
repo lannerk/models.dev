@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Tests of facts_report.py (T-0116 ①): a price moved by more than 30 % is listed (either way, and one that
 appeared or went away), one moved by less is not; removed and new models; a table that does not fit the
-schema makes the exit code 1. T-0189 ③: frey/merge_upstream.sh (class Merge, needs git).
+schema makes the exit code 1. T-0251 ⑤: what keeps the sync from merging by itself (class Blocking).
+T-0189 ③: frey/merge_upstream.sh (class Merge, needs git).
 `python3 frey/test_facts_report.py` (jsonschema optional)."""
 
 import copy
@@ -45,8 +46,9 @@ class Report(unittest.TestCase):
         old = table({"flash": (0.15, 0.6), "pro": (0.66, 1.98), "gone": (1.0, 1.0)})
         new = table({"flash": (0.30, 0.65), "pro": (0.66, 1.0), "fresh": (0.1, 0.2)})
         new["providers"]["deepseek"]["models"]["flash"]["cost"]["cache_read"] = 0.003
-        text, attention = facts_report.report(old, new, 0.3, [])
-        self.assertTrue(attention)
+        text, reasons = facts_report.report(old, new, 0.3, [])
+        self.assertEqual(reasons, [], "x2 and one model of three removed: listed, merged by itself (T-0251 ⑤)")
+        self.assertIn("### Needs a person (0)", text)
         self.assertIn("| deepseek | flash | input | 0.15 | 0.3 | +100% |", text)
         self.assertNotIn("| flash | output", text, "+8% is under 30%")
         self.assertIn("| deepseek | pro | output | 1.98 | 1.0 | -49% |", text)
@@ -57,8 +59,8 @@ class Report(unittest.TestCase):
 
     def test_nothing_moved(self):
         old = table({"flash": (0.15, 0.6)})
-        text, attention = facts_report.report(old, copy.deepcopy(old), 0.3, None)
-        self.assertFalse(attention)
+        text, reasons = facts_report.report(old, copy.deepcopy(old), 0.3, None)
+        self.assertEqual(reasons, [])
         self.assertIn("schema: not checked", text)
         self.assertIn("more than 30% (0)\n\nNone.", text)
 
@@ -86,6 +88,84 @@ class Report(unittest.TestCase):
             broken = run(paths[2])
             self.assertEqual(broken.returncode, 1, broken.stdout)
             self.assertIn("do not merge as it is", broken.stdout)
+
+
+def wide(preset, count, price=(1.0, 2.0)):
+    """`count` models m0, m1, … in `preset`, all at `price`."""
+    t = table({})
+    t["providers"] = {preset: {"models_dev": preset, "models": {
+        f"m{i}": {"name": f"M{i}", "cost": {"currency": "USD", "per_tokens": 1000000, "input": price[0], "output": price[1]}}
+        for i in range(count)}}}
+    return t
+
+
+class Blocking(unittest.TestCase):
+    """T-0251 ⑤: what keeps the sync from merging into `dev` by itself."""
+
+    def reasons(self, old, new, errors=None):
+        return facts_report.blocking(facts_report.models(old), facts_report.models(new), errors)
+
+    def test_a_first_party_price_jumping_three_times(self):
+        old = table({"flash": (0.15, 0.6), "pro": (1.0, 2.0)})
+        new = table({"flash": (0.45, 0.6), "pro": (1.0, 0.6)})
+        self.assertEqual(self.reasons(old, new),
+                         ["deepseek / flash: input price 0.15 -> 0.45 (x3.00)", "deepseek / pro: output price 2.0 -> 0.6 (x0.30)"])
+        self.assertEqual(self.reasons(old, table({"flash": (0.43, 0.6), "pro": (1.0, 0.75)})), [], "under 3x either way")
+        cached = copy.deepcopy(old)
+        cached["providers"]["deepseek"]["models"]["flash"]["cost"]["cache_read"] = 0.001
+        moved = copy.deepcopy(cached)
+        moved["providers"]["deepseek"]["models"]["flash"]["cost"]["cache_read"] = 0.1
+        self.assertEqual(self.reasons(cached, moved), [], "only input and output count")
+
+    def test_an_aggregator_s_prices_are_listed_not_blocking(self):
+        old, new = wide("openrouter", 1, (0.1, 0.3)), wide("openrouter", 1, (2.0, 6.0))
+        self.assertEqual(self.reasons(old, new), [])
+        self.assertIn("| openrouter | m0 | input | 0.1 | 2.0 |", facts_report.report(old, new, 0.3, [])[0])
+
+    def test_a_provider_gone_wholesale(self):
+        old = wide("qwen", 20)
+        half = wide("qwen", 20)
+        for i in range(10):
+            del half["providers"]["qwen"]["models"][f"m{i}"]
+        self.assertEqual(self.reasons(old, half), ["qwen: 10 of its 20 models removed"])
+        big, bigger = wide("qwen", 200), wide("qwen", 200)
+        bigger["providers"]["mistral"] = wide("mistral", 9)["providers"]["mistral"]
+        for i in range(50):
+            del big["providers"]["qwen"]["models"][f"m{i}"]
+        self.assertEqual(self.reasons(bigger, big), ["59 of the table's 209 models removed"],
+                         "25 % of qwen, and mistral under 10 models, but 28 % of the table")
+        some = wide("qwen", 20)
+        for i in range(3):
+            del some["providers"]["qwen"]["models"][f"m{i}"]
+        self.assertEqual(self.reasons(old, some), [], "15 %: deprecations")
+        small = table({"a": (1, 1), "b": (1, 1), "c": (1, 1)})
+        both = copy.deepcopy(old)
+        both["providers"].update(small["providers"])
+        left = copy.deepcopy(old)
+        self.assertEqual(self.reasons(both, left), [], "a preset under 10 models gone: listed (3 of 23)")
+
+    def test_a_schema_problem(self):
+        old = table({"flash": (0.15, 0.6)})
+        self.assertEqual(self.reasons(old, old, ["x: bad"]), ["the new table does not fit the schema (1 problem(s))"])
+        self.assertEqual(self.reasons(old, old, None), [], "not checked is not a problem")
+
+    def test_the_verdict_file(self):
+        old = table({"flash": (0.15, 0.6)})
+        jumped = table({"flash": (1.5, 0.6)})
+        with tempfile.TemporaryDirectory() as d:
+            paths = {}
+            for name, t in (("old", old), ("same", old), ("jumped", jumped)):
+                paths[name] = os.path.join(d, name + ".json")
+                with open(paths[name], "w", encoding="utf-8") as f:
+                    json.dump(t, f)
+            for new, want in (("same", ""), ("jumped", "deepseek / flash: input price 0.15 -> 1.5 (x10.00)\n")):
+                verdict = os.path.join(d, new + ".verdict")
+                r = subprocess.run([sys.executable, os.path.join(HERE, "facts_report.py"), paths["old"], paths[new],
+                                    "--schema", os.path.join(HERE, "facts-1.schema.json"), "--verdict", verdict],
+                                   capture_output=True, text=True)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                with open(verdict, encoding="utf-8") as f:
+                    self.assertEqual(f.read(), want)
 
 
 @unittest.skipIf(os.name == "nt" or not shutil.which("bash") or not shutil.which("git"),

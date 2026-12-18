@@ -117,11 +117,14 @@ def load_snapshot(path=SNAPSHOT):
 
 
 def google_level(model_id):
-    """pi-ai 1.5.2 `dist/api/google-shared.js` `usesGoogleThinkingLevel` (lines 37-48): the models that take
-    Gemini's `thinkingLevel`; the rest take `thinkingBudget`. Run here, once per model, so the table says
-    which one each model takes (T-0164: a row per model, no rule at run time)."""
+    """pi-ai 1.10.0 `dist/api/google-shared.js` `usesGoogleThinkingLevel` (lines 39-51, with
+    `getGeminiMajorVersion`, lines 172-178): the models that take Gemini's `thinkingLevel`; the rest take
+    `thinkingBudget`. Run here, once per model, so the table says which one each model takes (T-0164: a row
+    per model, no rule at run time). 1.5.2 matched Gemini 4 and later with `gemini-(?:[4-9]|[1-9]\\d)`; 1.10.0
+    reads the major version of the first `gemini-<n>` (also `gemini-live-<n>`), T-0251 ⑤."""
     i = model_id.lower()
-    return bool(re.search(r"gemini-3(?:\.\d+)?-(?:pro|flash)", i) or re.search(r"gemini-(?:[4-9]|[1-9]\d)", i)
+    major = re.search(r"gemini(?:-live)?-(\d+)", i)
+    return bool(re.search(r"gemini-3(?:\.\d+)?-(?:pro|flash)", i) or (major and int(major.group(1)) >= 4)
                 or i in ("gemini-flash-latest", "gemini-flash-lite-latest") or re.search(r"gemma-?4", i))
 
 
@@ -147,7 +150,8 @@ def interface_of(entry, version, protocol):
     out = {}
     levels = entry.get("thinkingLevelMap") or {}
     if entry.get("reasoning") is True:
-        # pi's own rule (pi-ai 1.5.2 `dist/models.js` `getSupportedThinkingLevels`, lines 701-712):
+        # pi's own rule (pi-ai 1.10.0 `dist/models.js` `getSupportedThinkingLevels`, lines 717-727; unchanged
+        # since 1.5.2):
         # minimal..high are there unless the map says `null`; xhigh and max only when the map names them.
         # The value sent is the map's string, else the level's own name. `off` is kept apart below.
         out["thinking_levels"] = [

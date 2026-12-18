@@ -6,7 +6,8 @@
 # overrides, the vendors' own features (T-0187: frey/overrides/vendor-features.toml) and pi's interface layer, T-0173: frey/models_pi.py, frey/sources/pi-ai.json; T-0174: OpenRouter's,
 # LiteLLM's and aider's snapshots, frey/models_sources.py, frey/sources/openrouter.json, frey/sources/litellm.json,
 # frey/sources/aider.json) and the report for the pull request (frey/facts_report.py, then the workflow files not
-# taken, frey/merge_upstream.sh) into <out-dir>. Exit 0 with <out-dir>/changed = no when upstream had nothing new;
+# taken, frey/merge_upstream.sh) into <out-dir>, and <out-dir>/verdict: why the table needs a person (T-0251 ⑤; empty: it
+# does not; frey/weekly.sh reads it). Exit 0 with <out-dir>/changed = no when upstream had nothing new;
 # 1 when the new table does not fit the schema; 3 on a conflict outside .github/workflows/.
 set -euo pipefail
 out=${1:?usage: sync.sh <out-dir>}
@@ -29,7 +30,8 @@ gen "$old" "$out/before.json"
 git worktree remove --force "$old"
 gen . "$out/after.json"
 set +e
-python3 frey/facts_report.py "$out/before.json" "$out/after.json" --schema frey/facts-1.schema.json > "$out/report.md"
+python3 frey/facts_report.py "$out/before.json" "$out/after.json" --schema frey/facts-1.schema.json \
+  --verdict "$out/verdict" > "$out/report.md"
 code=$?
 set -e
 { echo; cat "$out/workflows.md"; } >> "$out/report.md"
