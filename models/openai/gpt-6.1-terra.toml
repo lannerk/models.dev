@@ -1,0 +1,60 @@
+# Sampling: live POST /v1/chat/completions 2026-11-13: temperature (0.3) and top_p (0.5) return 200 with
+# reasoning_effort = "none"; /v1/responses with reasoning.effort = "none" also returns 200 (checked on 5.5, 5.6 Luna, 6 Sol, 6.1 Terra).
+schema = 2
+name = "GPT-6.1 Terra"
+description = "Fast, efficient model for visual reasoning, precise computer use, and clear, natural writing."
+family = "gpt-terra"
+open_weights = false
+knowledge = "2026-06-01"
+release_date = "2026-10-26"
+
+[modalities]
+input = ["text", "image/jpeg", "image/png", "image/gif", "image/webp", "application/pdf"]
+output = ["text"]
+
+[capabilities]
+tools = { supported = true }
+reasoning = { supported = true }
+temperature = true
+top_p = true
+top_k = false
+
+[limit]
+context = 1_050_000
+input = 922_000
+output = 128_000
+
+[[benchmarks]]
+name = "Terminal-Bench"
+score = 50.3
+metric = "success rate"
+variant = "max effort"
+version = "4.0"
+source = "https://openai.com/index/introducing-gpt-6-1-terra/"
+date = "2026-10-26"
+
+[[benchmarks]]
+name = "GPQA Diamond"
+score = 93.6
+metric = "accuracy"
+variant = "no tools"
+source = "https://deploymentsafety.openai.com/gpt-6-3-astra/evaluations-used-to-assess-high-biological-capabilities"
+date = "2026-12-11"
+
+[[benchmarks]]
+name = "Humanity's Last Exam"
+score = 46.2
+metric = "accuracy"
+variant = "max effort"
+dataset = "text only (2,158 questions)"
+source = "https://artificialanalysis.ai/evaluations/humanitys-last-exam"
+
+[[benchmarks]]
+name = "Terminal-Bench"
+score = 53.33
+metric = "resolution rate"
+harness = "Codex"
+variant = "max effort"
+version = "4.1"
+source = "https://www.tbench.ai/?efforts=all&version=4.1"
+date = "2026-10-26"

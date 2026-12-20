@@ -1,0 +1,45 @@
+# Model availability: deepseek-v4.1-flash-1017 is listed in the Global Token Plan
+# Team supported-models table and was discovered on Global Personal and Global
+# Team (2026-10-20). It replaces the retired deepseek-v3.2 and bare
+# deepseek-v4-flash IDs, which are absent from the exact-string allowlist.
+# Toggle: enable_thinking = true|false
+# Effort: reasoning_effort = low|high|max (high default; medium and xhigh map to high)
+# Reasoning streams on reasoning_content. Matches the China dated row and the
+# sibling Global deepseek-v4.1-flash row.
+# Structured output: PARTIAL on this gateway despite the lab row's
+# structured_output = true. Strict json_schema is rejected with 400 "This
+# response_format type is unavailable now" on Global Personal (reported
+# 2026-10-20), so the override is explicit.
+# Sources:
+# https://docs.qwencloud.com/token-plan/team/token-plan-team-overview
+# https://docs.qwencloud.com/api-reference/chat/openai-chat
+# Mid-conversation: tools are a request-level parameter with no add/remove mechanism (tools.updates = false). Chat API: https://www.alibabacloud.com/help/en/model-studio/qwen-api-via-openai-chat-completions (the DeepSeek, Kimi and MiniMax series do not support top_k).
+# Tools: tool_choice auto|none|required|named on every API except Responses (no required with more than one tool); no strict tool mode (sources in provider.toml).
+# system_updates on every API: follows deepseek-v4.1-flash-1017 on Alibaba Cloud Model Studio international (providers/alibaba), the same model on the same Model Studio APIs. Recorded there for a late role "system" message: Chat Completions: kept the cached prefix and was followed (2026-10-19/23); Responses: kept the cached prefix and was followed (2026-12-15); Anthropic Messages: kept the cached prefix and was followed (2026-12-15). Probe numbers are in that file's header. Not probed on this endpoint (our key is international pay-as-you-go only). effort_updates stays unset: no in-history effort message on these APIs.
+schema = 2
+base_model = "deepseek/deepseek-v4.1-flash-1017"
+
+[capabilities]
+tools = { supported = true, choice = ["auto", "none", "required", "tool"] }
+reasoning = { supported = true, toggle = true, effort = ["low", "high", "max"] }
+structured_output = false
+top_k = false
+system_updates = true
+
+[api.chat-completions]
+compatibility = { reasoning_field = "reasoning_content" }
+
+[api.responses]
+sdk = { aisdk = "@ai-sdk/openai", opencodeai = "@opencode/ai/providers/alibaba/responses" }
+capabilities = { tools = { choice = ["auto", "none", "tool"] } }
+
+[api.messages]
+base_url = "https://token-plan.maas.qwencloudapi.com/apps/anthropic/v1"
+sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/alibaba/messages" }
+
+[cost.text.input]
+price = 0
+cache = { read = 0, write = 0 }
+
+[cost.text.output]
+price = 0

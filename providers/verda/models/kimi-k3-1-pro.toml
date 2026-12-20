@@ -1,0 +1,40 @@
+# Model: https://docs.verda.com/inference/models/kimi-k3-1-pro/
+# Model card: https://huggingface.co/moonshotai/Kimi-K3.1-Pro#2-model-summary
+# Modalities: Verda documents Text/Image input; engineering confirms no video support yet.
+# Exact image MIME types are not specified in Verda's documentation.
+# Reasoning controls: https://docs.verda.com/inference/models/kimi-k3-1-pro/#reasoning
+# Reasoning wire format: https://docs.verda.com/inference/openai-compatibility/#reasoning
+# Pricing: https://verda.com/models/kimi-k3-1-pro, USD per million tokens.
+# Standard: input 2.00, cached input 0.20, output 10.00.
+# Promo: -5% on every text price until 2027-01-04T21:59Z, per the offer window Verda's public
+# catalog publishes (pricing.offer.*.valid_until; no start, so it applies from the first price):
+# https://api.verda.com/v1/inference/catalog?currency=usd (accessed 2026-12-11).
+# Maximum output: Verda public catalog max_output_length 131072, https://api.verda.com/v1/inference/catalog?currency=usd (accessed 2026-12-11).
+# Context window: inherited from the base model; the catalog's context_length 1048576 matches it.
+
+schema = 2
+base_model = "moonshotai/kimi-k3.1-pro"
+
+[modalities] 
+input = ["text", "image"]
+output = ["text"]
+
+[capabilities]
+reasoning = { supported = true, default = { type = "effort", value = "max" }, effort = ["low", "high", "max"] }
+
+[limit]
+output = 131_072
+
+[api.chat-completions]
+compatibility = { reasoning_field = "reasoning_content" }
+
+[cost.text.input]
+price = 2
+cache = { read = 0.2 }
+
+[cost.text.output]
+price = 10
+
+[[cost.multipliers]]
+when = { any = [{ date = { lt = "2027-01-04" } }, { date = { equals = "2027-01-04" }, utc_hours = { lt = "21:59" } }] }
+factor = { text = 0.95 }

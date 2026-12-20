@@ -1,0 +1,27 @@
+# Host: Deep Infra (multi-model relay); Claude Fable 5 is served as partner
+# passthrough, so this entry inherits the lab metadata and carries only the
+# host's own pricing, capability flags, and reasoning surface.
+#
+# Reasoning: reasoning_effort (or reasoning.effort). The values mirror the lab
+# entry and the same-surface relay peers for this model. Deep Infra publishes no
+# model-specific off switch for this ID, so no toggle is authored.
+#
+# Sources (accessed 2026-10-13):
+#   https://docs.deepinfra.com/chat/reasoning
+#   https://docs.deepinfra.com/api-reference/chat-completions/openai-chat-completions
+#   https://api.deepinfra.com/models/list?type=text-generation
+#   https://deepinfra.com/anthropic/claude-fable-5
+# Mid-conversation: system_updates left out, not probed: the DeepInfra key and the OpenRouter key (used for Deep Infra-pinned probes before) had no balance on 2026-12-18. Deep Infra's docs don't say where a later system message goes, and
+#   most models probed on this host lost the cached prefix to one (Qwen3.7-Max, Qwen3.8-Max, DeepSeek V3.1, Kimi K2.6, gpt-oss-120b), so nothing is inferred.
+schema = 2
+base_model = "anthropic/claude-fable-5"
+
+[capabilities]
+reasoning = { supported = true, effort = ["low", "medium", "high", "xhigh", "max"] }
+structured_output = true
+
+[cost.text.input]
+price = 10
+
+[cost.text.output]
+price = 50

@@ -1,0 +1,22 @@
+# Regolo documents these fields with gpt-oss-120b; it does not separately map
+# them to gpt-oss-20b (accessed 2026-06-25).
+# https://docs.regolo.ai/models/features/thinking/
+# Prices listed in EUR on Regolo; converted to USD at the ECB rate 1 EUR = 1.0820 USD (2026-12-11)
+# Data: https://api.regolo.ai/model_group/info (accessed 2026-12-14); EUR 0.10 / 0.20 per 1M tokens
+schema = 2
+base_model = "openai/gpt-oss-20b"
+name = "GPT-OSS-20B"
+description = "Open-weight GPT model for self-hosted reasoning and instruction-following workloads"
+
+[capabilities]
+reasoning = { supported = true, effort = ["low", "medium", "high"] }
+
+[limit]
+context = 128_000
+output = 16_384
+
+[cost.text.input]
+price = 0.11
+
+[cost.text.output]
+price = 0.22

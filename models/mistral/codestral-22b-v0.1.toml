@@ -1,0 +1,36 @@
+schema = 2
+name = "Codestral-22B-v0.1"
+description = "Open Mistral code model for fill-in-the-middle and 80+ programming languages"
+family = "codestral"
+open_weights = true
+release_date = "2024-05-29"
+license = "Mistral AI Non-Production License"
+
+[modalities]
+input = ["text"]
+output = ["text"]
+
+[capabilities]
+tools = { supported = false }
+reasoning = { supported = false }
+temperature = true
+top_p = true
+top_k = true
+
+[limit]
+context = 32_768
+output = 8_192
+
+[[weights]]
+label = "Hugging Face"
+url = "https://huggingface.co/mistralai/Codestral-22B-v0.1"
+
+[[benchmarks]]
+name = "SWE-Bench Pro"
+score = 1.51
+metric = "resolve rate"
+harness = "SWE-Agent"
+dataset = "public"
+version = "1"
+source = "https://labs.scale.com/leaderboard/swe_bench_pro"
+date = "2026-01-27"

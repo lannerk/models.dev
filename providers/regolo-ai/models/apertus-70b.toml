@@ -1,0 +1,14 @@
+# Prices listed in EUR on Regolo; converted to USD at the ECB rate 1 EUR = 1.0820 USD (2026-12-11)
+# Data: https://api.regolo.ai/model_group/info (accessed 2026-12-14); EUR 1.00 / 3.40 per 1M tokens
+schema = 2
+base_model = "swiss-ai/apertus-70b"
+
+[limit]
+context = 30_000
+output = 30_000
+
+[cost.text.input]
+price = 1.08
+
+[cost.text.output]
+price = 3.68

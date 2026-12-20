@@ -1,0 +1,37 @@
+schema = 2
+name = "Claude Opus 4.1"
+description = "Flagship Claude model for deep reasoning, coding, and long-horizon agents"
+family = "claude-opus"
+open_weights = false
+knowledge = "2025-03-31"
+release_date = "2025-08-05"
+
+[modalities]
+input = ["text", "image/jpeg", "image/png", "image/gif", "image/webp", "application/pdf"]
+output = ["text"]
+
+[capabilities]
+tools = { supported = true }
+reasoning = { supported = true }
+temperature = true
+top_p = true
+top_k = true
+
+[limit]
+context = 200_000
+output = 32_000
+
+[[benchmarks]]
+name = "GPQA Diamond"
+score = 76.77
+metric = "accuracy"
+variant = "Epoch AI; claude-opus-4-1-20250805_27K"
+source = "https://epoch.ai/benchmarks/gpqa-diamond"
+date = "2025-08-05"
+
+[[benchmarks]]
+name = "Humanity's Last Exam"
+score = 11.52
+metric = "accuracy"
+variant = "Scale SEAL; claude-opus-4-1-20250805-thinking"
+source = "https://labs.scale.com/leaderboard/humanitys_last_exam"

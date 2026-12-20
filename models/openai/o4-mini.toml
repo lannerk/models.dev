@@ -1,0 +1,45 @@
+# Knowledge cutoff: Jun 01, 2024: https://developers.openai.com/api/docs/models/o4-mini
+schema = 2
+name = "o4-mini"
+description = "Fast o-series model for compact reasoning, coding, and tool use"
+family = "o-mini"
+open_weights = false
+knowledge = "2024-06"
+release_date = "2025-04-16"
+
+[modalities]
+input = ["text", "image/jpeg", "image/png", "image/gif", "image/webp"]
+output = ["text"]
+
+[capabilities]
+tools = { supported = true }
+reasoning = { supported = true }
+temperature = false
+top_p = false
+top_k = false
+
+[limit]
+context = 200_000
+output = 100_000
+
+[[benchmarks]]
+name = "Aider Polyglot"
+score = 72.0
+metric = "percent correct"
+source = "https://aider.chat/docs/leaderboards/"
+date = "2025-04-16"
+
+[[benchmarks]]
+name = "GPQA Diamond"
+score = 79.61
+metric = "accuracy"
+variant = "Epoch AI; o4-mini-2025-04-16_high"
+source = "https://epoch.ai/benchmarks/gpqa-diamond"
+date = "2025-04-16"
+
+[[benchmarks]]
+name = "Humanity's Last Exam"
+score = 18.08
+metric = "accuracy"
+variant = "Scale SEAL; o4-mini (high) (April 2025)"
+source = "https://labs.scale.com/leaderboard/humanitys_last_exam"

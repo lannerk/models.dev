@@ -1,0 +1,32 @@
+# Plan pricing: Lite CNY 40/month, Pro CNY 200/month, metered as request quotas (per 5
+# hours / week / month), so the per-token price is 0. The plan serves text only.
+# https://cloud.tencent.com/document/product/1772/128947 (accessed 2026-10-21)
+# Mid-conversation: system_updates left out. Auto routes each request to a backend model chosen by Tencent's algorithm
+#   (https://cloud.tencent.com/document/product/1823/130092), so no backend's behavior can be assumed, and Tencent documents no
+#   in-history system, effort or tool change for it.
+schema = 2
+name = "Auto"
+description = "Automatic model router for matching prompts to suitable backends and budgets"
+family = "auto"
+open_weights = false
+release_date = "2026-03-08"
+
+[modalities]
+input = ["text"]
+output = ["text"]
+
+[capabilities]
+tools = { supported = true }
+reasoning = { supported = false }
+temperature = true
+
+[limit]
+context = 131_072
+output = 16_384
+
+[cost.text.input]
+price = 0
+cache = { read = 0, write = 0 }
+
+[cost.text.output]
+price = 0

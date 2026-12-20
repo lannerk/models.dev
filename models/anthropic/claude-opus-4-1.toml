@@ -1,0 +1,32 @@
+schema = 2
+name = "Claude Opus 4.1 (latest)"
+description = "Flagship Claude model for deep reasoning, coding, and long-horizon agents"
+family = "claude-opus"
+open_weights = false
+knowledge = "2025-03-31"
+release_date = "2025-08-05"
+
+[modalities]
+input = ["text", "image/jpeg", "image/png", "image/gif", "image/webp", "application/pdf"]
+output = ["text"]
+
+[capabilities]
+tools = { supported = true }
+reasoning = { supported = true }
+temperature = true
+top_p = true
+top_k = true
+
+[limit]
+context = 200_000
+output = 32_000
+
+[[benchmarks]]
+name = "SWE-Bench Pro"
+score = 17.75
+metric = "resolve rate"
+harness = "SWE-Agent"
+dataset = "private"
+version = "1"
+source = "https://labs.scale.com/leaderboard/swe_bench_pro"
+date = "2025-09-19"

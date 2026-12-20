@@ -1,0 +1,53 @@
+# Frey's weekly sync of this fork (T-0116, AD132 ⑤; T-0251 ⑤; skeleton in Frey's repository, ops/release/models.dev/).
+# Takes upstream's `dev` (anomalyco/models.dev) as one commit onto ours and checks it: models.dev's own
+# validation, Frey's facts table against its schema and the catalog's check, and what the sync changes
+# (frey/facts_report.py: a first-party price jumping 3x, a provider gone wholesale). When nothing needs a
+# person the commit goes straight onto `dev` and the open sync pull requests are closed; otherwise it opens a
+# pull request with the reasons on top (frey/weekly.sh). Corrections go into frey/overrides/, never into
+# upstream's files. lannerk/agent-catalog rebuilds catalog/models-facts.json from `dev` on its own schedule
+# (Monday 03:41 UTC, nine hours after this one): this workflow's token cannot start a workflow in another
+# repository, and no personal token is used.
+name: frey-sync
+
+on:
+  schedule:
+    - cron: "23 18 * * 0" # Monday 02:23 Asia/Shanghai
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: frey-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: dev
+          fetch-depth: 0
+      - name: The catalog's check
+        uses: actions/checkout@v7
+        with:
+          repository: lannerk/agent-catalog
+          path: .catalog
+          persist-credentials: false
+      - name: Bun, for models.dev's own validation
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0, as upstream's validate.yml
+        with:
+          bun-version: latest
+      - name: The schema checker
+        run: python3 -m pip install --user --disable-pip-version-check jsonschema==4.26.0
+      - name: Tests
+        run: python3 frey/test_facts_report.py
+      - name: Sync, check, then merge or propose
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git remote add upstream https://github.com/anomalyco/models.dev.git
+          bash frey/weekly.sh "$RUNNER_TEMP/sync" .catalog

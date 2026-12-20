@@ -1,0 +1,37 @@
+# Mid-conversation: system_updates left out. Vercel routes this model only to humansand (https://ai-gateway.vercel.sh/v1/models/humansand/ampersand-v0.1/endpoints, 2026-12-18); neither Vercel nor humansand documents mid-conversation system messages, there is no earlier model in the family on this host, and the Vercel account can't be probed (402, no credit, 2026-12-18).
+schema = 2
+name = "Ampersand v0.1"
+description = "Reasoning model for deliberate analysis, multi-step problem solving, and tool use"
+family = "ampersand"
+open_weights = false
+release_date = "2026-11-06"
+
+[modalities]
+input = ["text"]
+output = ["text"]
+
+[capabilities]
+tools = { supported = true, choice = ["auto", "none", "required", "tool"] }
+reasoning = { supported = true, effort = ["low", "medium", "high", "max"] }
+cache = { implicit = true }
+
+[limit]
+context = 1_000_000
+output = 32_768
+
+[api.chat-completions]
+
+[api.responses]
+base_url = "https://ai-gateway.vercel.sh/v1"
+sdk = { aisdk = "@ai-sdk/open-responses", opencodeai = "@opencode/ai/providers/vercel-ai-gateway/responses" }
+
+[api.messages]
+base_url = "https://ai-gateway.vercel.sh/v1"
+sdk = { aisdk = "@ai-sdk/anthropic", opencodeai = "@opencode/ai/providers/vercel-ai-gateway/messages" }
+
+[cost.text.input]
+price = 1
+cache = { read = 0.2 }
+
+[cost.text.output]
+price = 5.2

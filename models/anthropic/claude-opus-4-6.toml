@@ -1,0 +1,133 @@
+schema = 2
+name = "Claude Opus 4.6"
+description = "High-end Claude for difficult coding, planning, and slower expert reasoning"
+family = "claude-opus"
+open_weights = false
+knowledge = "2025-05-31"
+release_date = "2026-02-05"
+last_updated = "2026-03-13"
+
+[modalities]
+input = ["text", "image/jpeg", "image/png", "image/gif", "image/webp", "application/pdf"]
+output = ["text"]
+
+[capabilities]
+tools = { supported = true }
+reasoning = { supported = true }
+temperature = true
+top_p = true
+top_k = true
+
+[limit]
+context = 1_000_000
+output = 128_000
+
+[[benchmarks]]
+name = "SWE-Bench Pro"
+score = 51.9
+metric = "resolve rate"
+dataset = "public"
+source = "https://labs.scale.com/leaderboard/swe_bench_pro_public"
+
+[[benchmarks]]
+name = "SWE-Atlas Codebase QnA"
+score = 33.3
+metric = "score"
+harness = "Claude Code"
+source = "https://labs.scale.com/leaderboard/sweatlas-qna"
+
+[[benchmarks]]
+name = "SWE-Atlas Codebase QnA"
+score = 30
+metric = "score"
+harness = "Mini-SWE-Agent"
+source = "https://labs.scale.com/leaderboard/sweatlas-qna"
+
+[[benchmarks]]
+name = "SWE-Atlas Refactoring"
+score = 35.58
+metric = "score"
+harness = "Claude Code"
+source = "https://labs.scale.com/leaderboard/sweatlas-refactoring"
+
+[[benchmarks]]
+name = "SWE-Atlas Test Writing"
+score = 36.67
+metric = "score"
+harness = "Claude Code"
+source = "https://labs.scale.com/leaderboard/sweatlas-tw"
+
+[[benchmarks]]
+name = "SWE-Atlas Test Writing"
+score = 36.08
+metric = "score"
+harness = "Mini-SWE-Agent"
+source = "https://labs.scale.com/leaderboard/sweatlas-tw"
+
+[[benchmarks]]
+name = "Artificial Analysis Coding Agent Index"
+score = 51.3
+metric = "average pass@1"
+harness = "Claude Code"
+variant = "medium"
+source = "https://artificialanalysis.ai/agents/coding-agents"
+
+[[benchmarks]]
+name = "SWE-Atlas Codebase QnA"
+score = 71.9
+metric = "pass@1"
+harness = "Claude Code"
+variant = "medium"
+source = "https://artificialanalysis.ai/agents/coding-agents"
+
+[[benchmarks]]
+name = "SWE-Bench Pro"
+score = 11.8
+metric = "pass@1"
+harness = "Claude Code"
+variant = "medium"
+dataset = "hard-aa"
+source = "https://artificialanalysis.ai/agents/coding-agents"
+
+[[benchmarks]]
+name = "Terminal-Bench"
+score = 70.2
+metric = "pass@1"
+harness = "Claude Code"
+variant = "medium"
+version = "2.1"
+source = "https://artificialanalysis.ai/agents/coding-agents"
+
+[[benchmarks]]
+name = "DeepSWE"
+score = 31.9
+metric = "pass@1"
+variant = "Mercor APEX; max effort"
+version = "1.1"
+source = "https://www.mercor.com/apex/oss-benchmarks/oss-deep-swe-leaderboard/"
+
+[[benchmarks]]
+name = "SWE-Bench Pro"
+score = 47.1
+metric = "resolve rate"
+harness = "mini-swe-agent"
+variant = "thinking"
+dataset = "private"
+version = "1"
+source = "https://labs.scale.com/leaderboard/swe_bench_pro"
+date = "2026-04-08"
+
+[[benchmarks]]
+name = "GPQA Diamond"
+score = 88.38
+metric = "accuracy"
+variant = "Epoch AI; claude-opus-4-6_max"
+source = "https://epoch.ai/benchmarks/gpqa-diamond"
+date = "2026-08-06"
+
+[[benchmarks]]
+name = "Humanity's Last Exam"
+score = 34.44
+metric = "accuracy"
+variant = "Scale SEAL; claude-opus-4-6-thinking-max"
+source = "https://labs.scale.com/leaderboard/humanitys_last_exam"

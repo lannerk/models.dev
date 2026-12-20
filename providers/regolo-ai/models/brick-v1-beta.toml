@@ -1,0 +1,28 @@
+# Prices listed in EUR on Regolo; converted to USD at the ECB rate 1 EUR = 1.0820 USD (2026-12-11)
+# Data: https://api.regolo.ai/model_group/info (accessed 2026-12-14); EUR 0.10 / 0.20 per 1M tokens
+schema = 2
+name = "Brick v1 Beta"
+description = "Semantic router by Regolo.ai that directs each request to the most suitable model, optimizing costs and performance"
+family = "model-router"
+open_weights = false
+release_date = "2026-02-06"
+status = "beta"
+
+[modalities]
+input = ["text", "image"]
+output = ["text"]
+
+[capabilities]
+tools = { supported = true }
+reasoning = { supported = false }
+temperature = true
+
+[limit]
+context = 100_000
+output = 15_000
+
+[cost.text.input]
+price = 0.11
+
+[cost.text.output]
+price = 0.22
