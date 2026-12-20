@@ -1,10 +1,10 @@
 {
- "commit": "2f448a9ee896d6d3ccb2899be0532bb031d49d95",
+ "commit": "c5c31c528f0072d0fe29edadb8787780a028516a",
  "license": "MIT; configs/sources/litellm.LICENSE",
  "models": {
   "chat-latest": {
    "litellm_provider": "openai",
-   "max_input_tokens": 400000,
+   "max_input_tokens": 272000,
    "max_output_tokens": 128000,
    "mode": "chat",
    "supports_function_calling": true,
@@ -93,7 +93,6 @@
    "supports_reasoning": true
   },
   "claude-mythos-preview": {
-   "deprecation_date": "2026-06-09",
    "deprecation_source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
    "litellm_provider": "anthropic",
    "max_input_tokens": 1000000,
@@ -104,20 +103,26 @@
    "supports_reasoning": true
   },
   "claude-opus-4-5": {
+   "deprecation_date": "2027-01-22",
+   "deprecation_source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
    "litellm_provider": "anthropic",
    "max_input_tokens": 200000,
    "max_output_tokens": 64000,
    "mode": "chat",
    "prompt_cache_min_tokens": 4096,
+   "successor_model": "claude-opus-5-5",
    "supports_function_calling": true,
    "supports_reasoning": true
   },
   "claude-opus-4-5-20251101": {
+   "deprecation_date": "2027-01-22",
+   "deprecation_source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
    "litellm_provider": "anthropic",
    "max_input_tokens": 200000,
    "max_output_tokens": 64000,
    "mode": "chat",
    "prompt_cache_min_tokens": 4096,
+   "successor_model": "claude-opus-5-5",
    "supports_function_calling": true,
    "supports_reasoning": true
   },
@@ -260,6 +265,8 @@
    "supports_reasoning": true
   },
   "dashscope/deepseek-v4-flash": {
+   "deprecation_date": "2026-10-10",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 1000000,
    "max_output_tokens": 393216,
@@ -283,6 +290,30 @@
    "supports_function_calling": true,
    "supports_reasoning": true
   },
+  "dashscope/deepseek-v4-pro-0813": {
+   "litellm_provider": "dashscope",
+   "max_input_tokens": 1000000,
+   "max_output_tokens": 393216,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
+  "dashscope/deepseek-v4.1-flash": {
+   "litellm_provider": "dashscope",
+   "max_input_tokens": 1000000,
+   "max_output_tokens": 393216,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
+  "dashscope/deepseek-v4.1-flash-1017": {
+   "litellm_provider": "dashscope",
+   "max_input_tokens": 1000000,
+   "max_output_tokens": 393216,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
   "dashscope/glm-5.1": {
    "litellm_provider": "dashscope",
    "max_input_tokens": 202745,
@@ -299,10 +330,42 @@
    "supports_function_calling": true,
    "supports_reasoning": true
   },
+  "dashscope/glm-5.2-fast-preview": {
+   "litellm_provider": "dashscope",
+   "max_input_tokens": 1048576,
+   "max_output_tokens": 131072,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
+  "dashscope/glm-5.3": {
+   "litellm_provider": "dashscope",
+   "max_input_tokens": 1048576,
+   "max_output_tokens": 131072,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
   "dashscope/kimi-k2.7-code": {
    "litellm_provider": "dashscope",
    "max_input_tokens": 229376,
    "max_output_tokens": 16384,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
+  "dashscope/kimi-k3": {
+   "litellm_provider": "dashscope",
+   "max_input_tokens": 1048576,
+   "max_output_tokens": 1048576,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
+  "dashscope/kimi-k3.1-pro": {
+   "litellm_provider": "dashscope",
+   "max_input_tokens": 1048576,
+   "max_output_tokens": 1048576,
    "mode": "chat",
    "supports_function_calling": true,
    "supports_reasoning": true
@@ -316,6 +379,8 @@
    "supports_reasoning": true
   },
   "dashscope/qwen-flash": {
+   "deprecation_date": "2027-03-01",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 997952,
    "max_output_tokens": 32768,
@@ -324,6 +389,8 @@
    "supports_reasoning": true
   },
   "dashscope/qwen-flash-2025-07-28": {
+   "deprecation_date": "2027-03-01",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 997952,
    "max_output_tokens": 32768,
@@ -332,22 +399,28 @@
    "supports_reasoning": true
   },
   "dashscope/qwen-max": {
+   "deprecation_date": "2027-03-01",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 30720,
    "max_output_tokens": 8192,
    "mode": "chat",
    "supports_function_calling": true,
-   "supports_reasoning": true
+   "supports_reasoning": false
   },
   "dashscope/qwen-plus": {
+   "deprecation_date": "2027-03-01",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
-   "max_input_tokens": 129024,
-   "max_output_tokens": 16384,
+   "max_input_tokens": 997952,
+   "max_output_tokens": 32768,
    "mode": "chat",
    "supports_function_calling": true,
    "supports_reasoning": true
   },
   "dashscope/qwen-plus-2025-01-25": {
+   "deprecation_date": "2027-03-01",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 129024,
    "max_output_tokens": 8192,
@@ -356,6 +429,8 @@
    "supports_reasoning": true
   },
   "dashscope/qwen-plus-2025-04-28": {
+   "deprecation_date": "2027-03-01",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 129024,
    "max_output_tokens": 16384,
@@ -364,6 +439,8 @@
    "supports_reasoning": true
   },
   "dashscope/qwen-plus-2025-07-14": {
+   "deprecation_date": "2027-03-01",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 129024,
    "max_output_tokens": 16384,
@@ -372,6 +449,8 @@
    "supports_reasoning": true
   },
   "dashscope/qwen-plus-2025-07-28": {
+   "deprecation_date": "2026-10-10",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 997952,
    "max_output_tokens": 32768,
@@ -380,6 +459,8 @@
    "supports_reasoning": true
   },
   "dashscope/qwen-plus-2025-09-11": {
+   "deprecation_date": "2026-10-10",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 997952,
    "max_output_tokens": 32768,
@@ -387,7 +468,18 @@
    "supports_function_calling": true,
    "supports_reasoning": true
   },
+  "dashscope/qwen-plus-2025-12-01": {
+   "deprecation_date": "2027-03-01",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
+   "litellm_provider": "dashscope",
+   "max_input_tokens": 997952,
+   "max_output_tokens": 32768,
+   "mode": "chat",
+   "supports_reasoning": true
+  },
   "dashscope/qwen-plus-latest": {
+   "deprecation_date": "2027-03-01",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 997952,
    "max_output_tokens": 32768,
@@ -396,6 +488,8 @@
    "supports_reasoning": true
   },
   "dashscope/qwen-turbo": {
+   "deprecation_date": "2026-10-10",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 129024,
    "max_output_tokens": 16384,
@@ -404,6 +498,8 @@
    "supports_reasoning": true
   },
   "dashscope/qwen-turbo-2024-11-01": {
+   "deprecation_date": "2026-05-13",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 1000000,
    "max_output_tokens": 8192,
@@ -412,6 +508,8 @@
    "supports_reasoning": true
   },
   "dashscope/qwen-turbo-2025-04-28": {
+   "deprecation_date": "2026-05-13",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 1000000,
    "max_output_tokens": 16384,
@@ -420,6 +518,8 @@
    "supports_reasoning": true
   },
   "dashscope/qwen-turbo-latest": {
+   "deprecation_date": "2026-05-13",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 1000000,
    "max_output_tokens": 16384,
@@ -428,6 +528,8 @@
    "supports_reasoning": true
   },
   "dashscope/qwen3-30b-a3b": {
+   "deprecation_date": "2026-10-10",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 129024,
    "max_output_tokens": 16384,
@@ -436,6 +538,8 @@
    "supports_reasoning": true
   },
   "dashscope/qwen3-coder-flash": {
+   "deprecation_date": "2027-03-01",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 997952,
    "max_output_tokens": 65536,
@@ -444,6 +548,8 @@
    "supports_reasoning": true
   },
   "dashscope/qwen3-coder-flash-2025-07-28": {
+   "deprecation_date": "2027-03-01",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 997952,
    "max_output_tokens": 65536,
@@ -452,6 +558,8 @@
    "supports_reasoning": true
   },
   "dashscope/qwen3-coder-plus": {
+   "deprecation_date": "2026-10-10",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 997952,
    "max_output_tokens": 65536,
@@ -460,6 +568,8 @@
    "supports_reasoning": true
   },
   "dashscope/qwen3-coder-plus-2025-07-22": {
+   "deprecation_date": "2026-10-10",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 997952,
    "max_output_tokens": 65536,
@@ -468,6 +578,8 @@
    "supports_reasoning": true
   },
   "dashscope/qwen3-max": {
+   "deprecation_date": "2026-10-10",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 258048,
    "max_output_tokens": 65536,
@@ -476,6 +588,8 @@
    "supports_reasoning": true
   },
   "dashscope/qwen3-max-2026-01-23": {
+   "deprecation_date": "2026-10-10",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 258048,
    "max_output_tokens": 65536,
@@ -484,6 +598,8 @@
    "supports_reasoning": true
   },
   "dashscope/qwen3-max-preview": {
+   "deprecation_date": "2026-10-10",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 258048,
    "max_output_tokens": 65536,
@@ -492,6 +608,8 @@
    "supports_reasoning": true
   },
   "dashscope/qwen3-next-80b-a3b-instruct": {
+   "deprecation_date": "2026-10-10",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 262144,
    "max_output_tokens": 65536,
@@ -499,6 +617,8 @@
    "supports_function_calling": true
   },
   "dashscope/qwen3-next-80b-a3b-thinking": {
+   "deprecation_date": "2026-10-10",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 262144,
    "max_output_tokens": 65536,
@@ -507,6 +627,8 @@
    "supports_reasoning": true
   },
   "dashscope/qwen3-vl-235b-a22b-instruct": {
+   "deprecation_date": "2026-10-10",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 131072,
    "max_output_tokens": 32768,
@@ -514,6 +636,8 @@
    "supports_function_calling": true
   },
   "dashscope/qwen3-vl-235b-a22b-thinking": {
+   "deprecation_date": "2026-10-10",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 131072,
    "max_output_tokens": 32768,
@@ -522,6 +646,8 @@
    "supports_reasoning": true
   },
   "dashscope/qwen3-vl-32b-instruct": {
+   "deprecation_date": "2026-10-10",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 131072,
    "max_output_tokens": 32768,
@@ -529,6 +655,8 @@
    "supports_function_calling": true
   },
   "dashscope/qwen3-vl-32b-thinking": {
+   "deprecation_date": "2026-10-10",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 131072,
    "max_output_tokens": 32768,
@@ -537,6 +665,8 @@
    "supports_reasoning": true
   },
   "dashscope/qwen3-vl-plus": {
+   "deprecation_date": "2027-03-01",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 260096,
    "max_output_tokens": 32768,
@@ -544,10 +674,100 @@
    "supports_function_calling": true,
    "supports_reasoning": true
   },
-  "dashscope/qwen3.5-plus": {
+  "dashscope/qwen3.5-flash": {
+   "deprecation_date": "2027-03-01",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 991808,
    "max_output_tokens": 65536,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
+  "dashscope/qwen3.5-flash-2026-02-23": {
+   "deprecation_date": "2027-03-01",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
+   "litellm_provider": "dashscope",
+   "max_input_tokens": 991808,
+   "max_output_tokens": 65536,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
+  "dashscope/qwen3.5-plus": {
+   "deprecation_date": "2027-01-19",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
+   "litellm_provider": "dashscope",
+   "max_input_tokens": 991808,
+   "max_output_tokens": 65536,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
+  "dashscope/qwen3.5-plus-2026-02-15": {
+   "deprecation_date": "2027-01-19",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
+   "litellm_provider": "dashscope",
+   "max_input_tokens": 991808,
+   "max_output_tokens": 65536,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
+  "dashscope/qwen3.5-plus-2026-04-20": {
+   "deprecation_date": "2027-01-19",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
+   "litellm_provider": "dashscope",
+   "max_input_tokens": 991808,
+   "max_output_tokens": 65536,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
+  "dashscope/qwen3.6-flash": {
+   "litellm_provider": "dashscope",
+   "max_input_tokens": 991808,
+   "max_output_tokens": 65536,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
+  "dashscope/qwen3.6-flash-2026-04-16": {
+   "litellm_provider": "dashscope",
+   "max_input_tokens": 991808,
+   "max_output_tokens": 65536,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
+  "dashscope/qwen3.6-plus": {
+   "litellm_provider": "dashscope",
+   "max_input_tokens": 991808,
+   "max_output_tokens": 65536,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
+  "dashscope/qwen3.6-plus-2026-04-02": {
+   "litellm_provider": "dashscope",
+   "max_input_tokens": 991808,
+   "max_output_tokens": 65536,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
+  "dashscope/qwen3.7-flash": {
+   "litellm_provider": "dashscope",
+   "max_input_tokens": 991808,
+   "max_output_tokens": 131072,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
+  "dashscope/qwen3.7-flash-2026-07-15": {
+   "litellm_provider": "dashscope",
+   "max_input_tokens": 991808,
+   "max_output_tokens": 131072,
    "mode": "chat",
    "supports_function_calling": true,
    "supports_reasoning": true
@@ -560,10 +780,34 @@
    "supports_function_calling": true,
    "supports_reasoning": true
   },
+  "dashscope/qwen3.7-max-2026-05-20": {
+   "litellm_provider": "dashscope",
+   "max_input_tokens": 991808,
+   "max_output_tokens": 131072,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
+  "dashscope/qwen3.7-max-2026-06-08": {
+   "litellm_provider": "dashscope",
+   "max_input_tokens": 991808,
+   "max_output_tokens": 131072,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
   "dashscope/qwen3.7-plus": {
    "litellm_provider": "dashscope",
    "max_input_tokens": 991808,
-   "max_output_tokens": 65536,
+   "max_output_tokens": 131072,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
+  "dashscope/qwen3.7-plus-2026-05-26": {
+   "litellm_provider": "dashscope",
+   "max_input_tokens": 991808,
+   "max_output_tokens": 131072,
    "mode": "chat",
    "supports_function_calling": true,
    "supports_reasoning": true
@@ -592,7 +836,18 @@
    "supports_function_calling": true,
    "supports_reasoning": true
   },
+  "dashscope/qwen4-max": {
+   "litellm_provider": "dashscope",
+   "max_input_tokens": 991808,
+   "max_output_tokens": 131072,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_parallel_function_calling": true,
+   "supports_reasoning": true
+  },
   "dashscope/qwq-plus": {
+   "deprecation_date": "2026-10-10",
+   "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
    "litellm_provider": "dashscope",
    "max_input_tokens": 98304,
    "max_output_tokens": 8192,
@@ -625,6 +880,7 @@
    "max_input_tokens": 131072,
    "max_output_tokens": 8192,
    "mode": "chat",
+   "successor_model": "deepseek-v4-flash",
    "supports_function_calling": true,
    "supports_parallel_function_calling": true
   },
@@ -644,24 +900,31 @@
    "max_input_tokens": 131072,
    "max_output_tokens": 65536,
    "mode": "chat",
+   "successor_model": "deepseek-v4-flash",
    "supports_function_calling": false,
    "supports_parallel_function_calling": false,
    "supports_reasoning": true
   },
   "deepseek-v4-flash": {
+   "deprecation_date": "2026-09-10",
+   "deprecation_source": "https://api-docs.deepseek.com/updates#deepseek-v41-flash-release",
    "litellm_provider": "deepseek",
    "max_input_tokens": 1000000,
    "max_output_tokens": 393216,
    "mode": "chat",
+   "successor_model": "deepseek-flash",
    "supports_function_calling": true,
    "supports_parallel_function_calling": true,
    "supports_reasoning": true
   },
   "deepseek-v4-flash-vision-exp": {
+   "deprecation_date": "2026-09-10",
+   "deprecation_source": "https://api-docs.deepseek.com/updates#deepseek-v41-flash-release",
    "litellm_provider": "deepseek",
    "max_input_tokens": 1000000,
    "max_output_tokens": 393216,
    "mode": "chat",
+   "successor_model": "deepseek-flash",
    "supports_function_calling": true,
    "supports_parallel_function_calling": true,
    "supports_reasoning": true
@@ -682,6 +945,7 @@
    "max_input_tokens": 131072,
    "max_output_tokens": 8192,
    "mode": "chat",
+   "successor_model": "deepseek/deepseek-v4-flash",
    "supports_function_calling": true,
    "supports_parallel_function_calling": true
   },
@@ -716,6 +980,7 @@
    "max_input_tokens": 131072,
    "max_output_tokens": 65536,
    "mode": "chat",
+   "successor_model": "deepseek/deepseek-v4-flash",
    "supports_function_calling": false,
    "supports_parallel_function_calling": false,
    "supports_reasoning": true
@@ -736,19 +1001,25 @@
    "supports_reasoning": true
   },
   "deepseek/deepseek-v4-flash": {
+   "deprecation_date": "2026-09-10",
+   "deprecation_source": "https://api-docs.deepseek.com/updates#deepseek-v41-flash-release",
    "litellm_provider": "deepseek",
    "max_input_tokens": 1000000,
    "max_output_tokens": 393216,
    "mode": "chat",
+   "successor_model": "deepseek/deepseek-flash",
    "supports_function_calling": true,
    "supports_parallel_function_calling": true,
    "supports_reasoning": true
   },
   "deepseek/deepseek-v4-flash-vision-exp": {
+   "deprecation_date": "2026-09-10",
+   "deprecation_source": "https://api-docs.deepseek.com/updates#deepseek-v41-flash-release",
    "litellm_provider": "deepseek",
    "max_input_tokens": 1000000,
    "max_output_tokens": 393216,
    "mode": "chat",
+   "successor_model": "deepseek/deepseek-flash",
    "supports_function_calling": true,
    "supports_parallel_function_calling": true,
    "supports_reasoning": true
@@ -928,14 +1199,16 @@
    "max_input_tokens": 1048576,
    "max_output_tokens": 65536,
    "mode": "chat",
-   "supports_function_calling": false
+   "supports_function_calling": false,
+   "supports_reasoning": true
   },
   "gemini/deep-research-preview-04-2026": {
    "litellm_provider": "gemini",
    "max_input_tokens": 1048576,
    "max_output_tokens": 65536,
    "mode": "chat",
-   "supports_function_calling": false
+   "supports_function_calling": false,
+   "supports_reasoning": true
   },
   "gemini/deep-research-pro-preview-12-2025": {
    "deprecation_date": "2026-10-23",
@@ -945,7 +1218,8 @@
    "max_output_tokens": 65536,
    "mode": "chat",
    "successor_model": "gemini/deep-research-preview-04-2026",
-   "supports_function_calling": false
+   "supports_function_calling": false,
+   "supports_reasoning": true
   },
   "gemini/gemini-2.5-computer-use-preview-10-2025": {
    "deprecation_date": "2026-07-28",
@@ -955,7 +1229,8 @@
    "max_output_tokens": 64000,
    "mode": "chat",
    "successor_model": "gemini/gemini-3.8-flash",
-   "supports_function_calling": true
+   "supports_function_calling": true,
+   "supports_reasoning": true
   },
   "gemini/gemini-2.5-flash": {
    "deprecation_date": "2026-12-01",
@@ -991,7 +1266,7 @@
    "supports_reasoning": true
   },
   "gemini/gemini-2.5-pro-preview-tts": {
-   "deprecation_date": "2026-12-18",
+   "deprecation_date": "2027-01-30",
    "deprecation_source": "https://ai.google.dev/gemini-api/docs/deprecations",
    "litellm_provider": "gemini",
    "max_input_tokens": 8192,
@@ -1104,11 +1379,14 @@
    "supports_reasoning": true
   },
   "gemini/gemini-4-argon": {
+   "deprecation_date": "2026-12-15",
+   "deprecation_source": "https://ai.google.dev/gemini-api/docs/deprecations",
    "litellm_provider": "gemini",
    "max_input_tokens": 1048576,
    "max_output_tokens": 1048576,
    "mode": "chat",
    "prompt_cache_min_tokens": 4096.0,
+   "successor_model": "gemini/gemini-4-carbon",
    "supports_function_calling": true,
    "supports_parallel_function_calling": true,
    "supports_reasoning": true
@@ -1123,7 +1401,27 @@
    "supports_parallel_function_calling": true,
    "supports_reasoning": true
   },
+  "gemini/gemini-4-helium-eap": {
+   "litellm_provider": "gemini",
+   "max_input_tokens": 1048576,
+   "max_output_tokens": 1048576,
+   "mode": "chat",
+   "prompt_cache_min_tokens": 4096.0,
+   "supports_function_calling": true,
+   "supports_parallel_function_calling": true,
+   "supports_reasoning": true
+  },
   "gemini/gemini-4-hydrogen": {
+   "litellm_provider": "gemini",
+   "max_input_tokens": 1048576,
+   "max_output_tokens": 1048576,
+   "mode": "chat",
+   "prompt_cache_min_tokens": 4096.0,
+   "supports_function_calling": true,
+   "supports_parallel_function_calling": true,
+   "supports_reasoning": true
+  },
+  "gemini/gemini-4-neon": {
    "litellm_provider": "gemini",
    "max_input_tokens": 1048576,
    "max_output_tokens": 1048576,
@@ -1180,8 +1478,18 @@
    "mode": "chat",
    "supports_function_calling": true
   },
+  "gemini/gemini-helium": {
+   "litellm_provider": "gemini",
+   "max_input_tokens": 1048576,
+   "max_output_tokens": 1048576,
+   "mode": "chat",
+   "prompt_cache_min_tokens": 4096.0,
+   "supports_function_calling": true,
+   "supports_parallel_function_calling": true,
+   "supports_reasoning": true
+  },
   "gemini/gemini-omni-1.1-flash": {
-   "deprecation_date": "2026-12-03",
+   "deprecation_date": "2026-12-10",
    "deprecation_source": "https://ai.google.dev/gemini-api/docs/deprecations",
    "litellm_provider": "gemini",
    "max_input_tokens": 131072,
@@ -1256,6 +1564,14 @@
    "supports_function_calling": true,
    "supports_reasoning": true
   },
+  "gemini/genie-4": {
+   "litellm_provider": "gemini",
+   "max_input_tokens": 1048576,
+   "max_output_tokens": 65536,
+   "mode": "chat",
+   "supports_function_calling": false,
+   "supports_reasoning": false
+  },
   "gemini/learnlm-1.5-pro-experimental": {
    "litellm_provider": "gemini",
    "max_input_tokens": 32767,
@@ -1299,7 +1615,16 @@
    "mode": "chat",
    "supports_function_calling": false
   },
+  "gemini/lyria-4": {
+   "litellm_provider": "gemini",
+   "max_input_tokens": 1048576,
+   "max_output_tokens": 65536,
+   "mode": "chat",
+   "supports_function_calling": false
+  },
   "gemini/lyria-realtime-exp": {
+   "deprecation_date": "2026-12-15",
+   "deprecation_source": "https://ai.google.dev/gemini-api/docs/deprecations",
    "litellm_provider": "gemini",
    "max_input_tokens": 1048576,
    "max_output_tokens": 65536,
@@ -1344,7 +1669,8 @@
    "litellm_provider": "openai",
    "max_input_tokens": 16385,
    "max_output_tokens": 4096,
-   "mode": "chat"
+   "mode": "chat",
+   "successor_model": "gpt-5.6-terra"
   },
   "gpt-4": {
    "deprecation_date": "2026-10-23",
@@ -1565,10 +1891,13 @@
    "supports_parallel_function_calling": true
   },
   "gpt-4o-mini-search-preview": {
+   "deprecation_date": "2026-07-23",
+   "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
    "litellm_provider": "openai",
    "max_input_tokens": 128000,
    "max_output_tokens": 16384,
    "mode": "chat",
+   "successor_model": "gpt-5.6-terra",
    "supports_function_calling": true,
    "supports_parallel_function_calling": true
   },
@@ -1584,10 +1913,13 @@
    "supports_parallel_function_calling": true
   },
   "gpt-4o-search-preview": {
+   "deprecation_date": "2026-07-23",
+   "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
    "litellm_provider": "openai",
    "max_input_tokens": 128000,
    "max_output_tokens": 16384,
    "mode": "chat",
+   "successor_model": "gpt-5.6-terra",
    "supports_function_calling": true,
    "supports_parallel_function_calling": true
   },
@@ -1609,7 +1941,7 @@
    "max_input_tokens": 272000,
    "max_output_tokens": 128000,
    "mode": "chat",
-   "successor_model": "gpt-6.1-sol",
+   "successor_model": "gpt-6.2-sol",
    "supports_function_calling": true,
    "supports_parallel_function_calling": true,
    "supports_reasoning": true
@@ -1621,7 +1953,7 @@
    "max_input_tokens": 272000,
    "max_output_tokens": 128000,
    "mode": "chat",
-   "successor_model": "gpt-6.1-sol",
+   "successor_model": "gpt-6.2-sol",
    "supports_function_calling": true,
    "supports_parallel_function_calling": true,
    "supports_reasoning": true
@@ -1633,7 +1965,7 @@
    "max_input_tokens": 128000,
    "max_output_tokens": 16384,
    "mode": "chat",
-   "successor_model": "gpt-5.2-chat-latest",
+   "successor_model": "gpt-5.6-sol",
    "supports_function_calling": false,
    "supports_parallel_function_calling": false,
    "supports_reasoning": true
@@ -1717,7 +2049,7 @@
    "max_input_tokens": 400000,
    "max_output_tokens": 272000,
    "mode": "responses",
-   "successor_model": "gpt-6.1-sol",
+   "successor_model": "gpt-6.2-sol",
    "supports_function_calling": true,
    "supports_parallel_function_calling": true,
    "supports_reasoning": true
@@ -1729,7 +2061,7 @@
    "max_input_tokens": 400000,
    "max_output_tokens": 272000,
    "mode": "responses",
-   "successor_model": "gpt-6.1-sol",
+   "successor_model": "gpt-6.2-sol",
    "supports_function_calling": true,
    "supports_parallel_function_calling": true,
    "supports_reasoning": true
@@ -1757,7 +2089,7 @@
    "max_input_tokens": 272000,
    "max_output_tokens": 128000,
    "mode": "chat",
-   "successor_model": "gpt-6-sol",
+   "successor_model": "gpt-6.2-sol",
    "supports_function_calling": true,
    "supports_parallel_function_calling": true,
    "supports_reasoning": true
@@ -1769,7 +2101,7 @@
    "max_input_tokens": 272000,
    "max_output_tokens": 128000,
    "mode": "chat",
-   "successor_model": "gpt-6-sol",
+   "successor_model": "gpt-6.2-sol",
    "supports_function_calling": true,
    "supports_parallel_function_calling": true,
    "supports_reasoning": true
@@ -1901,7 +2233,7 @@
    "max_input_tokens": 272000,
    "max_output_tokens": 128000,
    "mode": "responses",
-   "successor_model": "gpt-6-sol",
+   "successor_model": "gpt-6.2-sol",
    "supports_function_calling": true,
    "supports_parallel_function_calling": true,
    "supports_reasoning": true
@@ -2012,6 +2344,7 @@
    "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
    "litellm_provider": "openai",
    "mode": "chat",
+   "successor_model": "gpt-6-cyber",
    "supports_reasoning": true
   },
   "gpt-5.5-pro": {
@@ -2086,6 +2419,15 @@
    "supports_parallel_function_calling": true,
    "supports_reasoning": true
   },
+  "gpt-6-astra-healthcare": {
+   "litellm_provider": "openai",
+   "max_input_tokens": 922000,
+   "max_output_tokens": 128000,
+   "mode": "responses",
+   "supports_function_calling": true,
+   "supports_parallel_function_calling": true,
+   "supports_reasoning": true
+  },
   "gpt-6-astra-law": {
    "litellm_provider": "openai",
    "max_input_tokens": 922000,
@@ -2108,6 +2450,15 @@
    "max_input_tokens": 922000,
    "max_output_tokens": 128000,
    "mode": "chat",
+   "supports_function_calling": true,
+   "supports_parallel_function_calling": true,
+   "supports_reasoning": true
+  },
+  "gpt-6-luna-healthcare": {
+   "litellm_provider": "openai",
+   "max_input_tokens": 922000,
+   "max_output_tokens": 128000,
+   "mode": "responses",
    "supports_function_calling": true,
    "supports_parallel_function_calling": true,
    "supports_reasoning": true
@@ -2139,11 +2490,92 @@
    "supports_parallel_function_calling": true,
    "supports_reasoning": true
   },
+  "gpt-6.1-sol-healthcare": {
+   "litellm_provider": "openai",
+   "max_input_tokens": 922000,
+   "max_output_tokens": 128000,
+   "mode": "responses",
+   "supports_function_calling": true,
+   "supports_parallel_function_calling": true,
+   "supports_reasoning": true
+  },
   "gpt-6.1-terra": {
    "litellm_provider": "openai",
    "max_input_tokens": 922000,
    "max_output_tokens": 128000,
    "mode": "chat",
+   "supports_function_calling": true,
+   "supports_parallel_function_calling": true,
+   "supports_reasoning": true
+  },
+  "gpt-6.1-terra-healthcare": {
+   "litellm_provider": "openai",
+   "max_input_tokens": 922000,
+   "max_output_tokens": 128000,
+   "mode": "responses",
+   "supports_function_calling": true,
+   "supports_parallel_function_calling": true,
+   "supports_reasoning": true
+  },
+  "gpt-6.2-astra": {
+   "litellm_provider": "openai",
+   "max_input_tokens": 922000,
+   "max_output_tokens": 128000,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_parallel_function_calling": true,
+   "supports_reasoning": true
+  },
+  "gpt-6.2-astra-healthcare": {
+   "litellm_provider": "openai",
+   "max_input_tokens": 922000,
+   "max_output_tokens": 128000,
+   "mode": "responses",
+   "supports_function_calling": true,
+   "supports_parallel_function_calling": true,
+   "supports_reasoning": true
+  },
+  "gpt-6.2-astra-law": {
+   "litellm_provider": "openai",
+   "max_input_tokens": 922000,
+   "max_output_tokens": 128000,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_parallel_function_calling": true,
+   "supports_reasoning": true
+  },
+  "gpt-6.2-sol": {
+   "litellm_provider": "openai",
+   "max_input_tokens": 922000,
+   "max_output_tokens": 128000,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_parallel_function_calling": true,
+   "supports_reasoning": true
+  },
+  "gpt-6.2-sol-healthcare": {
+   "litellm_provider": "openai",
+   "max_input_tokens": 922000,
+   "max_output_tokens": 128000,
+   "mode": "responses",
+   "supports_function_calling": true,
+   "supports_parallel_function_calling": true,
+   "supports_reasoning": true
+  },
+  "gpt-6.3-astra": {
+   "litellm_provider": "openai",
+   "max_input_tokens": 922000,
+   "max_output_tokens": 128000,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_parallel_function_calling": true,
+   "supports_reasoning": true
+  },
+  "gpt-6.3-astra-healthcare": {
+   "litellm_provider": "openai",
+   "max_input_tokens": 922000,
+   "max_output_tokens": 128000,
+   "mode": "responses",
    "supports_function_calling": true,
    "supports_parallel_function_calling": true,
    "supports_reasoning": true
@@ -2299,6 +2731,8 @@
    "supports_reasoning": true
   },
   "mistral/codestral-2508": {
+   "deprecation_date": "2026-12-31",
+   "deprecation_source": "https://docs.mistral.ai/getting-started/models/",
    "litellm_provider": "mistral",
    "max_input_tokens": 128000,
    "max_output_tokens": 128000,
@@ -2306,6 +2740,8 @@
    "supports_function_calling": true
   },
   "mistral/codestral-latest": {
+   "deprecation_date": "2026-12-31",
+   "deprecation_source": "https://docs.mistral.ai/getting-started/models/",
    "litellm_provider": "mistral",
    "max_input_tokens": 128000,
    "max_output_tokens": 128000,
@@ -2327,43 +2763,63 @@
    "supports_reasoning": true
   },
   "mistral/devstral-latest": {
+   "deprecation_date": "2026-07-31",
+   "deprecation_source": "https://docs.mistral.ai/models",
    "litellm_provider": "mistral",
    "max_input_tokens": 256000,
    "max_output_tokens": 256000,
    "mode": "chat",
+   "successor_model": "mistral/mistral-medium-3-5",
    "supports_function_calling": true,
    "supports_reasoning": true
   },
   "mistral/devstral-medium-latest": {
+   "deprecation_date": "2026-07-31",
+   "deprecation_source": "https://docs.mistral.ai/models",
    "litellm_provider": "mistral",
    "max_input_tokens": 256000,
    "max_output_tokens": 256000,
    "mode": "chat",
+   "successor_model": "mistral/mistral-medium-3-5",
    "supports_function_calling": true,
    "supports_reasoning": true
   },
   "mistral/devstral-small-latest": {
+   "deprecation_date": "2026-03-31",
+   "deprecation_source": "https://docs.mistral.ai/models",
    "litellm_provider": "mistral",
    "max_input_tokens": 256000,
    "max_output_tokens": 256000,
    "mode": "chat",
+   "successor_model": "mistral/mistral-medium-3-5",
    "supports_function_calling": true,
    "supports_reasoning": true
   },
   "mistral/glm-5-2": {
+   "deprecation_date": "2026-10-31",
+   "deprecation_source": "https://docs.mistral.ai/models/zai-glm-5-2",
    "litellm_provider": "mistral",
    "max_input_tokens": 1048576,
    "max_output_tokens": 131072,
    "mode": "chat",
+   "successor_model": "mistral/zai-glm-5-3",
    "supports_function_calling": true,
    "supports_reasoning": true
   },
+  "mistral/glm-5-latest": {
+   "litellm_provider": "mistral",
+   "max_input_tokens": 1048576,
+   "mode": "chat",
+   "supports_function_calling": true
+  },
   "mistral/labs-leanstral-1-5": {
    "deprecation_date": "2026-09-30",
+   "deprecation_source": "https://docs.mistral.ai/getting-started/models/models_overview",
    "litellm_provider": "mistral",
    "max_input_tokens": 262144,
    "max_output_tokens": 131072,
    "mode": "chat",
+   "successor_model": "mistral/labs-leanstral-1-5-1",
    "supports_function_calling": true,
    "supports_reasoning": true
   },
@@ -2376,18 +2832,24 @@
    "supports_reasoning": true
   },
   "mistral/magistral-medium-latest": {
+   "deprecation_date": "2026-07-31",
+   "deprecation_source": "https://docs.mistral.ai/models",
    "litellm_provider": "mistral",
    "max_input_tokens": 262144,
    "max_output_tokens": 262144,
    "mode": "chat",
+   "successor_model": "mistral/mistral-medium-3-5",
    "supports_function_calling": true,
    "supports_reasoning": true
   },
   "mistral/magistral-small-latest": {
+   "deprecation_date": "2026-07-31",
+   "deprecation_source": "https://docs.mistral.ai/models",
    "litellm_provider": "mistral",
    "max_input_tokens": 262144,
    "max_output_tokens": 262144,
    "mode": "chat",
+   "successor_model": "mistral/mistral-small-2603",
    "supports_function_calling": true,
    "supports_reasoning": true
   },
@@ -2428,14 +2890,14 @@
   },
   "mistral/ministral-3b-2512": {
    "litellm_provider": "mistral",
-   "max_input_tokens": 131072,
+   "max_input_tokens": 262144,
    "max_output_tokens": 131072,
    "mode": "chat",
    "supports_function_calling": true
   },
   "mistral/ministral-3b-latest": {
    "litellm_provider": "mistral",
-   "max_input_tokens": 131072,
+   "max_input_tokens": 262144,
    "max_output_tokens": 131072,
    "mode": "chat",
    "supports_function_calling": true
@@ -2454,6 +2916,38 @@
    "mode": "chat",
    "supports_function_calling": true
   },
+  "mistral/mistral-5-0-flash": {
+   "litellm_provider": "mistral",
+   "max_input_tokens": 1048576,
+   "max_output_tokens": 256000,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
+  "mistral/mistral-5-0-nano": {
+   "litellm_provider": "mistral",
+   "max_input_tokens": 1048576,
+   "max_output_tokens": 256000,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
+  "mistral/mistral-5-flash": {
+   "litellm_provider": "mistral",
+   "max_input_tokens": 1048576,
+   "max_output_tokens": 256000,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
+  "mistral/mistral-5-nano": {
+   "litellm_provider": "mistral",
+   "max_input_tokens": 1048576,
+   "max_output_tokens": 256000,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
   "mistral/mistral-code-agent-latest": {
    "litellm_provider": "mistral",
    "max_input_tokens": 256000,
@@ -2463,6 +2957,8 @@
    "supports_reasoning": true
   },
   "mistral/mistral-code-fim-latest": {
+   "deprecation_date": "2026-12-31",
+   "deprecation_source": "https://docs.mistral.ai/getting-started/models/",
    "litellm_provider": "mistral",
    "max_input_tokens": 128000,
    "max_output_tokens": 128000,
@@ -2470,6 +2966,8 @@
    "supports_function_calling": true
   },
   "mistral/mistral-code-latest": {
+   "deprecation_date": "2026-12-31",
+   "deprecation_source": "https://docs.mistral.ai/getting-started/models/",
    "litellm_provider": "mistral",
    "max_input_tokens": 128000,
    "max_output_tokens": 128000,
@@ -2478,10 +2976,12 @@
   },
   "mistral/mistral-large-2512": {
    "deprecation_date": "2027-04-30",
+   "deprecation_source": "https://docs.mistral.ai/getting-started/models/models_overview",
    "litellm_provider": "mistral",
    "max_input_tokens": 262144,
    "max_output_tokens": 262144,
    "mode": "chat",
+   "successor_model": "mistral/mistral-large-4",
    "supports_function_calling": true
   },
   "mistral/mistral-large-3": {
@@ -2509,57 +3009,75 @@
   },
   "mistral/mistral-large-latest": {
    "litellm_provider": "mistral",
-   "max_input_tokens": 262144,
-   "max_output_tokens": 262144,
+   "max_input_tokens": 1048576,
+   "max_output_tokens": 1048576,
    "mode": "chat",
-   "supports_function_calling": true
+   "supports_function_calling": true,
+   "supports_reasoning": true
   },
   "mistral/mistral-medium": {
+   "deprecation_date": "2027-04-30",
+   "deprecation_source": "https://docs.mistral.ai/getting-started/models/models_overview",
    "litellm_provider": "mistral",
    "max_input_tokens": 262144,
    "max_output_tokens": 262144,
    "mode": "chat",
+   "successor_model": "mistral/mistral-large-4",
    "supports_function_calling": true,
    "supports_reasoning": true
   },
   "mistral/mistral-medium-2604": {
+   "deprecation_date": "2027-04-30",
+   "deprecation_source": "https://docs.mistral.ai/getting-started/models/models_overview",
    "litellm_provider": "mistral",
    "max_input_tokens": 262144,
    "max_output_tokens": 262144,
    "mode": "chat",
+   "successor_model": "mistral/mistral-large-4",
    "supports_function_calling": true,
    "supports_reasoning": true
   },
   "mistral/mistral-medium-3": {
+   "deprecation_date": "2027-04-30",
+   "deprecation_source": "https://docs.mistral.ai/getting-started/models/models_overview",
    "litellm_provider": "mistral",
    "max_input_tokens": 262144,
    "max_output_tokens": 262144,
    "mode": "chat",
+   "successor_model": "mistral/mistral-large-4",
    "supports_function_calling": true,
    "supports_reasoning": true
   },
   "mistral/mistral-medium-3-5": {
    "deprecation_date": "2027-04-30",
+   "deprecation_source": "https://docs.mistral.ai/getting-started/models/models_overview",
    "litellm_provider": "mistral",
    "max_input_tokens": 262144,
    "max_output_tokens": 262144,
    "mode": "chat",
+   "successor_model": "mistral/mistral-large-4",
    "supports_function_calling": true,
    "supports_reasoning": true
   },
   "mistral/mistral-medium-3.5": {
+   "deprecation_date": "2027-04-30",
+   "deprecation_source": "https://docs.mistral.ai/getting-started/models/models_overview",
    "litellm_provider": "mistral",
    "max_input_tokens": 262144,
    "max_output_tokens": 262144,
    "mode": "chat",
+   "successor_model": "mistral/mistral-large-4",
    "supports_function_calling": true,
    "supports_reasoning": true
   },
   "mistral/mistral-medium-latest": {
+   "deprecation_date": "2027-04-30",
+   "deprecation_source": "https://docs.mistral.ai/models",
    "litellm_provider": "mistral",
    "max_input_tokens": 262144,
    "max_output_tokens": 262144,
    "mode": "chat",
+   "successor_model": "mistral/mistral-large-4",
    "supports_function_calling": true,
    "supports_reasoning": true
   },
@@ -2602,32 +3120,44 @@
    "supports_reasoning": true
   },
   "mistral/mistral-vibe-cli-latest": {
+   "deprecation_date": "2027-04-30",
+   "deprecation_source": "https://docs.mistral.ai/getting-started/models/models_overview",
    "litellm_provider": "mistral",
    "max_input_tokens": 262144,
    "max_output_tokens": 262144,
    "mode": "chat",
+   "successor_model": "mistral/mistral-large-4",
    "supports_function_calling": true,
    "supports_reasoning": true
   },
   "mistral/mistral-vibe-cli-with-tools": {
+   "deprecation_date": "2027-04-30",
+   "deprecation_source": "https://docs.mistral.ai/getting-started/models/models_overview",
    "litellm_provider": "mistral",
    "max_input_tokens": 262144,
    "max_output_tokens": 262144,
    "mode": "chat",
+   "successor_model": "mistral/mistral-large-4",
    "supports_function_calling": true,
    "supports_reasoning": true
   },
   "mistral/open-mistral-nemo": {
-   "litellm_provider": "mistral",
-   "max_input_tokens": 128000,
-   "max_output_tokens": 128000,
-   "mode": "chat"
-  },
-  "mistral/pixtral-large-latest": {
+   "deprecation_date": "2026-07-31",
+   "deprecation_source": "https://docs.mistral.ai/models",
    "litellm_provider": "mistral",
    "max_input_tokens": 128000,
    "max_output_tokens": 128000,
    "mode": "chat",
+   "successor_model": "mistral/ministral-8b-2512"
+  },
+  "mistral/pixtral-large-latest": {
+   "deprecation_date": "2026-05-31",
+   "deprecation_source": "https://docs.mistral.ai/models",
+   "litellm_provider": "mistral",
+   "max_input_tokens": 128000,
+   "max_output_tokens": 128000,
+   "mode": "chat",
+   "successor_model": "mistral/mistral-medium-3-5",
    "supports_function_calling": true
   },
   "mistral/voxtral-small-2507": {
@@ -2659,6 +3189,7 @@
    "max_input_tokens": 1048576,
    "max_output_tokens": 131072,
    "mode": "chat",
+   "successor_model": "mistral/zai-glm-5-3",
    "supports_function_calling": true,
    "supports_reasoning": true
   },
@@ -2678,6 +3209,14 @@
    "supports_function_calling": true,
    "supports_reasoning": true
   },
+  "mistral/zai-glm-5-4": {
+   "litellm_provider": "mistral",
+   "max_input_tokens": 1048576,
+   "max_output_tokens": 128000,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
   "mistral/zai-glm-latest": {
    "litellm_provider": "mistral",
    "max_input_tokens": 1048576,
@@ -2692,6 +3231,7 @@
    "max_input_tokens": 262144,
    "max_output_tokens": 262144,
    "mode": "chat",
+   "successor_model": "moonshot/kimi-k3.1-pro",
    "supports_function_calling": true,
    "supports_reasoning": true
   },
@@ -2741,6 +3281,7 @@
    "max_input_tokens": 131072,
    "max_output_tokens": 131072,
    "mode": "chat",
+   "successor_model": "moonshot/kimi-k3.1-pro",
    "supports_function_calling": true
   },
   "moonshot/moonshot-v1-128k-vision-preview": {
@@ -2749,6 +3290,7 @@
    "max_input_tokens": 131072,
    "max_output_tokens": 131072,
    "mode": "chat",
+   "successor_model": "moonshot/kimi-k3.1-pro",
    "supports_function_calling": true
   },
   "moonshot/moonshot-v1-32k": {
@@ -2757,6 +3299,7 @@
    "max_input_tokens": 32768,
    "max_output_tokens": 32768,
    "mode": "chat",
+   "successor_model": "moonshot/kimi-k3.1-pro",
    "supports_function_calling": true
   },
   "moonshot/moonshot-v1-32k-vision-preview": {
@@ -2765,6 +3308,7 @@
    "max_input_tokens": 32768,
    "max_output_tokens": 32768,
    "mode": "chat",
+   "successor_model": "moonshot/kimi-k3.1-pro",
    "supports_function_calling": true
   },
   "moonshot/moonshot-v1-8k": {
@@ -2773,6 +3317,7 @@
    "max_input_tokens": 8192,
    "max_output_tokens": 8192,
    "mode": "chat",
+   "successor_model": "moonshot/kimi-k3.1-pro",
    "supports_function_calling": true
   },
   "moonshot/moonshot-v1-8k-vision-preview": {
@@ -2781,6 +3326,7 @@
    "max_input_tokens": 8192,
    "max_output_tokens": 8192,
    "mode": "chat",
+   "successor_model": "moonshot/kimi-k3.1-pro",
    "supports_function_calling": true
   },
   "moonshot/moonshot-v1-auto": {
@@ -2789,6 +3335,7 @@
    "max_input_tokens": 131072,
    "max_output_tokens": 131072,
    "mode": "chat",
+   "successor_model": "moonshot/kimi-k3.1-pro",
    "supports_function_calling": true
   },
   "o1": {
@@ -2846,7 +3393,7 @@
    "max_input_tokens": 200000,
    "max_output_tokens": 100000,
    "mode": "chat",
-   "successor_model": "gpt-6.1-sol",
+   "successor_model": "gpt-6.2-sol",
    "supports_function_calling": true,
    "supports_parallel_function_calling": false,
    "supports_reasoning": true
@@ -2858,7 +3405,7 @@
    "max_input_tokens": 200000,
    "max_output_tokens": 100000,
    "mode": "chat",
-   "successor_model": "gpt-6.1-sol",
+   "successor_model": "gpt-6.2-sol",
    "supports_function_calling": true,
    "supports_parallel_function_calling": false,
    "supports_reasoning": true
@@ -2918,7 +3465,7 @@
    "max_input_tokens": 200000,
    "max_output_tokens": 100000,
    "mode": "responses",
-   "successor_model": "gpt-6.1-sol",
+   "successor_model": "gpt-6.2-sol",
    "supports_function_calling": true,
    "supports_parallel_function_calling": false,
    "supports_reasoning": true
@@ -2930,7 +3477,7 @@
    "max_input_tokens": 200000,
    "max_output_tokens": 100000,
    "mode": "responses",
-   "successor_model": "gpt-6.1-sol",
+   "successor_model": "gpt-6.2-sol",
    "supports_function_calling": true,
    "supports_parallel_function_calling": false,
    "supports_reasoning": true
@@ -3138,7 +3685,7 @@
    "max_input_tokens": 1000000,
    "max_output_tokens": 1000000,
    "mode": "responses",
-   "supports_function_calling": false,
+   "supports_function_calling": true,
    "supports_reasoning": true
   },
   "xai/grok-4.20-multi-agent-0309": {
@@ -3146,7 +3693,7 @@
    "max_input_tokens": 1000000,
    "max_output_tokens": 1000000,
    "mode": "responses",
-   "supports_function_calling": false,
+   "supports_function_calling": true,
    "supports_reasoning": true
   },
   "xai/grok-4.20-multi-agent-beta-0309": {
@@ -3162,7 +3709,7 @@
    "max_input_tokens": 1000000,
    "max_output_tokens": 1000000,
    "mode": "responses",
-   "supports_function_calling": false,
+   "supports_function_calling": true,
    "supports_reasoning": true
   },
   "xai/grok-4.20-multi-agent-experimental-beta-0304": {
@@ -3170,7 +3717,7 @@
    "max_input_tokens": 1000000,
    "max_output_tokens": 1000000,
    "mode": "responses",
-   "supports_function_calling": false,
+   "supports_function_calling": true,
    "supports_reasoning": true
   },
   "xai/grok-4.20-multi-agent-experimental-beta-latest": {
@@ -3178,7 +3725,7 @@
    "max_input_tokens": 1000000,
    "max_output_tokens": 1000000,
    "mode": "responses",
-   "supports_function_calling": false,
+   "supports_function_calling": true,
    "supports_reasoning": true
   },
   "xai/grok-4.20-multi-agent-latest": {
@@ -3186,7 +3733,7 @@
    "max_input_tokens": 1000000,
    "max_output_tokens": 1000000,
    "mode": "responses",
-   "supports_function_calling": false,
+   "supports_function_calling": true,
    "supports_reasoning": true
   },
   "xai/grok-4.20-non-reasoning": {
@@ -3274,6 +3821,14 @@
    "supports_function_calling": true,
    "supports_reasoning": true
   },
+  "xai/grok-4.6-latest": {
+   "litellm_provider": "xai",
+   "max_input_tokens": 500000,
+   "max_output_tokens": 500000,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
   "xai/grok-4.7": {
    "litellm_provider": "xai",
    "max_input_tokens": 500000,
@@ -3282,7 +3837,17 @@
    "supports_function_calling": true,
    "supports_reasoning": true
   },
+  "xai/grok-4.7-latest": {
+   "litellm_provider": "xai",
+   "max_input_tokens": 500000,
+   "max_output_tokens": 500000,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
   "xai/grok-build-0.1": {
+   "deprecation_date": "2026-11-19",
+   "deprecation_source": "https://docs.x.ai/docs/release-notes",
    "litellm_provider": "xai",
    "max_input_tokens": 256000,
    "max_output_tokens": 256000,
@@ -3299,10 +3864,13 @@
    "supports_reasoning": true
   },
   "xai/grok-code-fast": {
+   "deprecation_date": "2026-05-15",
+   "deprecation_source": "https://docs.x.ai/developers/migration/may-15-retirement",
    "litellm_provider": "xai",
    "max_input_tokens": 256000,
    "max_output_tokens": 256000,
    "mode": "chat",
+   "successor_model": "xai/grok-build-0.1",
    "supports_function_calling": true,
    "supports_reasoning": true
   },
@@ -3318,10 +3886,13 @@
    "supports_reasoning": true
   },
   "xai/grok-code-fast-1-0825": {
+   "deprecation_date": "2026-05-15",
+   "deprecation_source": "https://docs.x.ai/developers/migration/may-15-retirement",
    "litellm_provider": "xai",
    "max_input_tokens": 256000,
    "max_output_tokens": 256000,
    "mode": "chat",
+   "successor_model": "xai/grok-build-0.1",
    "supports_function_calling": true,
    "supports_reasoning": true
   },
@@ -3446,6 +4017,14 @@
    "supports_function_calling": true,
    "supports_reasoning": true
   },
+  "zai/glm-5.4": {
+   "litellm_provider": "zai",
+   "max_input_tokens": 1000000,
+   "max_output_tokens": 128000,
+   "mode": "chat",
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
   "zai/glm-5v-turbo": {
    "litellm_provider": "zai",
    "max_input_tokens": 200000,
@@ -3456,5 +4035,5 @@
   }
  },
  "source": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
- "taken": "2026-11-16"
+ "taken": "2026-12-20"
 }
