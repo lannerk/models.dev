@@ -1,5 +1,5 @@
 {
- "commit": "c5c31c528f0072d0fe29edadb8787780a028516a",
+ "commit": "805dce98ce2964e20b5ac6d7786baac4b948a494",
  "license": "MIT; configs/sources/litellm.LICENSE",
  "models": {
   "chat-latest": {
@@ -110,7 +110,7 @@
    "max_output_tokens": 64000,
    "mode": "chat",
    "prompt_cache_min_tokens": 4096,
-   "successor_model": "claude-opus-5-5",
+   "successor_model": "claude-opus-5-6",
    "supports_function_calling": true,
    "supports_reasoning": true
   },
@@ -122,7 +122,7 @@
    "max_output_tokens": 64000,
    "mode": "chat",
    "prompt_cache_min_tokens": 4096,
-   "successor_model": "claude-opus-5-5",
+   "successor_model": "claude-opus-5-6",
    "supports_function_calling": true,
    "supports_reasoning": true
   },
@@ -189,6 +189,15 @@
    "supports_function_calling": true,
    "supports_reasoning": true
   },
+  "claude-opus-5-6": {
+   "litellm_provider": "anthropic",
+   "max_input_tokens": 1000000,
+   "max_output_tokens": 128000,
+   "mode": "chat",
+   "prompt_cache_min_tokens": 512.0,
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
   "claude-sonnet-4-5": {
    "deprecation_date": "2026-11-30",
    "deprecation_source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
@@ -197,7 +206,7 @@
    "max_output_tokens": 64000,
    "mode": "chat",
    "prompt_cache_min_tokens": 1024,
-   "successor_model": "claude-sonnet-5-5",
+   "successor_model": "claude-sonnet-5-6",
    "supports_function_calling": true,
    "supports_reasoning": true
   },
@@ -209,7 +218,7 @@
    "max_output_tokens": 64000,
    "mode": "chat",
    "prompt_cache_min_tokens": 1024,
-   "successor_model": "claude-sonnet-5-5",
+   "successor_model": "claude-sonnet-5-6",
    "supports_function_calling": true,
    "supports_reasoning": true
   },
@@ -237,6 +246,15 @@
    "max_output_tokens": 128000,
    "mode": "chat",
    "prompt_cache_min_tokens": 512,
+   "supports_function_calling": true,
+   "supports_reasoning": true
+  },
+  "claude-sonnet-5-6": {
+   "litellm_provider": "anthropic",
+   "max_input_tokens": 1000000,
+   "max_output_tokens": 128000,
+   "mode": "chat",
+   "prompt_cache_min_tokens": 512.0,
    "supports_function_calling": true,
    "supports_reasoning": true
   },
@@ -1401,16 +1419,6 @@
    "supports_parallel_function_calling": true,
    "supports_reasoning": true
   },
-  "gemini/gemini-4-helium-eap": {
-   "litellm_provider": "gemini",
-   "max_input_tokens": 1048576,
-   "max_output_tokens": 1048576,
-   "mode": "chat",
-   "prompt_cache_min_tokens": 4096.0,
-   "supports_function_calling": true,
-   "supports_parallel_function_calling": true,
-   "supports_reasoning": true
-  },
   "gemini/gemini-4-hydrogen": {
    "litellm_provider": "gemini",
    "max_input_tokens": 1048576,
@@ -2544,6 +2552,14 @@
    "supports_parallel_function_calling": true,
    "supports_reasoning": true
   },
+  "gpt-6.2-cyber": {
+   "litellm_provider": "openai",
+   "max_input_tokens": 922000,
+   "max_output_tokens": 128000,
+   "mode": "responses",
+   "supports_function_calling": false,
+   "supports_reasoning": true
+  },
   "gpt-6.2-sol": {
    "litellm_provider": "openai",
    "max_input_tokens": 922000,
@@ -2576,6 +2592,15 @@
    "max_input_tokens": 922000,
    "max_output_tokens": 128000,
    "mode": "responses",
+   "supports_function_calling": true,
+   "supports_parallel_function_calling": true,
+   "supports_reasoning": true
+  },
+  "gpt-6.3-astra-law": {
+   "litellm_provider": "openai",
+   "max_input_tokens": 922000,
+   "max_output_tokens": 128000,
+   "mode": "chat",
    "supports_function_calling": true,
    "supports_parallel_function_calling": true,
    "supports_reasoning": true
@@ -2734,7 +2759,7 @@
    "deprecation_date": "2026-12-31",
    "deprecation_source": "https://docs.mistral.ai/getting-started/models/",
    "litellm_provider": "mistral",
-   "max_input_tokens": 128000,
+   "max_input_tokens": 256000,
    "max_output_tokens": 128000,
    "mode": "chat",
    "supports_function_calling": true
@@ -2743,7 +2768,7 @@
    "deprecation_date": "2026-12-31",
    "deprecation_source": "https://docs.mistral.ai/getting-started/models/",
    "litellm_provider": "mistral",
-   "max_input_tokens": 128000,
+   "max_input_tokens": 256000,
    "max_output_tokens": 128000,
    "mode": "chat",
    "supports_function_calling": true
@@ -2809,6 +2834,7 @@
   "mistral/glm-5-latest": {
    "litellm_provider": "mistral",
    "max_input_tokens": 1048576,
+   "max_output_tokens": 131072,
    "mode": "chat",
    "supports_function_calling": true
   },
@@ -2890,14 +2916,14 @@
   },
   "mistral/ministral-3b-2512": {
    "litellm_provider": "mistral",
-   "max_input_tokens": 262144,
+   "max_input_tokens": 131072,
    "max_output_tokens": 131072,
    "mode": "chat",
    "supports_function_calling": true
   },
   "mistral/ministral-3b-latest": {
    "litellm_provider": "mistral",
-   "max_input_tokens": 262144,
+   "max_input_tokens": 131072,
    "max_output_tokens": 131072,
    "mode": "chat",
    "supports_function_calling": true
@@ -2960,7 +2986,7 @@
    "deprecation_date": "2026-12-31",
    "deprecation_source": "https://docs.mistral.ai/getting-started/models/",
    "litellm_provider": "mistral",
-   "max_input_tokens": 128000,
+   "max_input_tokens": 256000,
    "max_output_tokens": 128000,
    "mode": "chat",
    "supports_function_calling": true
@@ -2969,7 +2995,7 @@
    "deprecation_date": "2026-12-31",
    "deprecation_source": "https://docs.mistral.ai/getting-started/models/",
    "litellm_provider": "mistral",
-   "max_input_tokens": 128000,
+   "max_input_tokens": 256000,
    "max_output_tokens": 128000,
    "mode": "chat",
    "supports_function_calling": true
@@ -2994,7 +3020,7 @@
   "mistral/mistral-large-4": {
    "litellm_provider": "mistral",
    "max_input_tokens": 1048576,
-   "max_output_tokens": 1048576,
+   "max_output_tokens": 262144,
    "mode": "chat",
    "supports_function_calling": true,
    "supports_reasoning": true
@@ -3002,7 +3028,7 @@
   "mistral/mistral-large-4-0": {
    "litellm_provider": "mistral",
    "max_input_tokens": 1048576,
-   "max_output_tokens": 1048576,
+   "max_output_tokens": 262144,
    "mode": "chat",
    "supports_function_calling": true,
    "supports_reasoning": true
@@ -3010,7 +3036,7 @@
   "mistral/mistral-large-latest": {
    "litellm_provider": "mistral",
    "max_input_tokens": 1048576,
-   "max_output_tokens": 1048576,
+   "max_output_tokens": 262144,
    "mode": "chat",
    "supports_function_calling": true,
    "supports_reasoning": true
@@ -4035,5 +4061,5 @@
   }
  },
  "source": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
- "taken": "2026-12-20"
+ "taken": "2026-12-25"
 }
